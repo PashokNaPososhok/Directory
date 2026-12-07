@@ -1,0 +1,108 @@
+spec:
+  fname: ОКПД2. Список, поиск, фильтры и страницы
+steps:
+- open: /#okpd2
+- expectText:
+    css: '#heading'
+    text: ОКПД2
+- expectText:
+    css: '#apiText'
+    text: API доступен
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–3 из 3
+- expectText:
+    css: '#rows tr[data-id="p1"]'
+    text: Мясо
+- expectCount:
+    css: '#rows tr'
+    min: 3
+    max: 3
+- screenshot: list
+- select:
+    css: '#limit'
+    value: '1'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 3
+- expectCount:
+    css: '#rows tr'
+    min: 1
+    max: 1
+- click:
+    css: '#next'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 2–2 из 3
+- expectText:
+    css: '#rows tr'
+    text: '10.71'
+- expectCount:
+    css: '#rows tr'
+    min: 1
+    max: 1
+- click:
+    css: '#previous'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 3
+- expectText:
+    css: '#rows tr'
+    text: '10.11'
+- fill:
+    css: '#search'
+    value: '   10.11   '
+- click:
+    css: '#searchForm button'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 1
+- expectText:
+    css: '#rows tr'
+    text: Мясо
+- fill:
+    css: '#search'
+    value: НЕСУЩЕСТВУЮЩАЯ-ЗАПИСЬ
+- click:
+    css: '#searchForm button'
+- expectText:
+    css: '#tableStatus'
+    text: Нет данных
+- expectCount:
+    css: '#rows tr'
+    min: 0
+    max: 0
+- screenshot: empty
+- fill:
+    css: '#search'
+    value: ''
+- click:
+    css: '#searchForm button'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 3
+- click:
+    css: '#filterToggle'
+- fill:
+    css: '#filterFields-code'
+    value: '10.71'
+- click:
+    css: '#filters button.primary'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 1
+- expectText:
+    css: '#rows tr'
+    text: '10.71'
+- click:
+    css: '#filterToggle'
+- click:
+    css: '#clearFilters'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 3
+- select:
+    css: '#sort'
+    value: id:desc
+- expectVisible:
+    css: '#rows tr:not([data-id="p1"])'

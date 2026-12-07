@@ -1,0 +1,108 @@
+spec:
+  fname: КТРУ. Список, поиск, фильтры и страницы
+steps:
+- open: /#ktru
+- expectText:
+    css: '#heading'
+    text: КТРУ
+- expectText:
+    css: '#apiText'
+    text: API доступен
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–5 из 5
+- expectText:
+    css: '#rows tr[data-id="kt1"]'
+    text: Бумага офисная А4
+- expectCount:
+    css: '#rows tr'
+    min: 5
+    max: 5
+- screenshot: list
+- select:
+    css: '#limit'
+    value: '1'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 5
+- expectCount:
+    css: '#rows tr'
+    min: 1
+    max: 1
+- click:
+    css: '#next'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 2–2 из 5
+- expectText:
+    css: '#rows tr'
+    text: 17.12.14.110-00000002
+- expectCount:
+    css: '#rows tr'
+    min: 1
+    max: 1
+- click:
+    css: '#previous'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 5
+- expectText:
+    css: '#rows tr'
+    text: 17.12.14.110-00000001
+- fill:
+    css: '#search'
+    value: '   17.12.14.110-00000001   '
+- click:
+    css: '#searchForm button'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 1
+- expectText:
+    css: '#rows tr'
+    text: Бумага офисная А4
+- fill:
+    css: '#search'
+    value: НЕСУЩЕСТВУЮЩАЯ-ЗАПИСЬ
+- click:
+    css: '#searchForm button'
+- expectText:
+    css: '#tableStatus'
+    text: Нет данных
+- expectCount:
+    css: '#rows tr'
+    min: 0
+    max: 0
+- screenshot: empty
+- fill:
+    css: '#search'
+    value: ''
+- click:
+    css: '#searchForm button'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 5
+- click:
+    css: '#filterToggle'
+- fill:
+    css: '#filterFields-code'
+    value: 17.12.14.110-00000002
+- click:
+    css: '#filters button.primary'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 1
+- expectText:
+    css: '#rows tr'
+    text: 17.12.14.110-00000002
+- click:
+    css: '#filterToggle'
+- click:
+    css: '#clearFilters'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 5
+- select:
+    css: '#sort'
+    value: id:desc
+- expectVisible:
+    css: '#rows tr:not([data-id="kt1"])'

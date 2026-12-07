@@ -1,0 +1,13 @@
+baseUrl: http://localhost:5094
+scenariosDir: scenarios
+etalonsDir: etalons
+resultsDir: results
+browser: chromium
+viewport:
+  width: 1280
+  height: 720
+timeoutMs: 10000
+tolerance:
+  pixelThreshold: 0.1
+  maxDiffPixelRatio: 0.01
+reportRequests: true

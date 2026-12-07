@@ -1,0 +1,27 @@
+spec:
+  fname: ТН ВЭД. Открытие записи
+steps:
+- open: /#tnved
+- expectText:
+    css: '#apiText'
+    text: API доступен
+- expectVisible:
+    css: '#rows tr[data-id="t1"]'
+- click:
+    css: '#rows tr[data-id="t1"] button:text-is("Открыть")'
+- expectUrl: /#tnved/entry/t1
+- expectText:
+    css: '#entryTitle'
+    text: Запись № t1
+- expectText:
+    css: '#details'
+    text: '0201'
+- expectText:
+    css: '#details'
+    text: Мясо крупного рогатого скота
+- screenshot: card
+- click:
+    css: '#backToList'
+- expectUrl: /#tnved
+- expectVisible:
+    css: '#rows tr[data-id="t1"]'

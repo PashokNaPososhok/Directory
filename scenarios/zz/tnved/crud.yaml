@@ -1,0 +1,90 @@
+spec:
+  fname: ТН ВЭД. Создание, поля, изменение и удаление
+steps:
+- open: /#tnved
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–2 из 2
+- click:
+    css: '#addEntry'
+- expectUrl: /#tnved/new
+- click:
+    css: '#saveEntry'
+- expectVisible:
+    css: '#entryFields-code[aria-invalid=true]'
+- expectVisible:
+    css: '#entryFields-name[aria-invalid=true]'
+- expectText:
+    css: '#fieldError-code'
+    text: Код
+- expectText:
+    css: '#fieldError-name'
+    text: Название
+- fill:
+    css: '#entryFields-code'
+    value: UITR-001
+- click:
+    css: '#saveEntry'
+- expectVisible:
+    css: '#entryFields-name[aria-invalid=true]'
+- fill:
+    css: '#entryFields-name'
+    value: Запись UITR
+- click:
+    css: '#saveEntry'
+- expectText:
+    css: '#notice'
+    text: Запись добавлена
+- fill:
+    css: '#search'
+    value: UITR-001
+- click:
+    css: '#searchForm button'
+- expectText:
+    css: '#pageInfo'
+    text: Показано 1–1 из 1
+- expectText:
+    css: '#rows tr'
+    text: Запись UITR
+- click:
+    css: '#rows tr button:text-is("Изменить")'
+- expectVisible:
+    css: '#entryFields-name'
+- fill:
+    css: '#entryFields-name'
+    value: Изменено в UITR
+- click:
+    css: '#saveEntry'
+- expectText:
+    css: '#notice'
+    text: Изменения сохранены
+- expectText:
+    css: '#rows tr'
+    text: Изменено в UITR
+- click:
+    css: '#rows tr button:text-is("Удалить")'
+- expectVisible:
+    css: '#deleteDialog[open]'
+- click:
+    css: '#cancelDelete'
+- expectText:
+    css: '#rows tr'
+    text: Изменено в UITR
+- click:
+    css: '#rows tr button:text-is("Удалить")'
+- click:
+    css: '#deleteEntry'
+- expectText:
+    css: '#notice'
+    text: Запись удалена
+- expectText:
+    css: '#tableStatus'
+    text: Нет данных
+- expectCount:
+    css: '#rows tr'
+    min: 0
+    max: 0
+- open: /#tnved/entry/p1
+- expectText:
+    css: '#entryMessage'
+    text: Запись не найдена

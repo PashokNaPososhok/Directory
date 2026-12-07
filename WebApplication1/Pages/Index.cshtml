@@ -1,0 +1,140 @@
+@page
+@model IndexModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="api-url" content="@Config["VITE_API_URL"]">
+    <title>Справочники</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="~/css/references.css" asp-append-version="true">
+    <script src="~/js/references.js" asp-append-version="true" defer></script>
+</head>
+<body>
+<main class="layout">
+    <header class="top">
+        <h1>Справочники</h1>
+        <span id="apiText" class="api-state" role="status">Проверяем связь</span>
+    </header>
+    <nav class="tabs" aria-label="Справочники">
+        <a href="#okpd2">ОКПД2</a>
+        <a href="#okved">ОКВЭД</a>
+        <a href="#tnved">ТН ВЭД</a>
+        <a href="#ktru">КТРУ</a>
+        <label class="sr-only" for="additional">Другие справочники</label>
+        <select id="additional">
+            <option value="">Другие справочники</option>
+            <option value="sectionsOkpd">Разделы ОКПД2</option>
+            <option value="sectionsOkved">Разделы ОКВЭД</option>
+            <option value="countries">Страны</option>
+            <option value="regions">Регионы</option>
+            <option value="cities">Города</option>
+            <option value="industries">Отрасли</option>
+            <option value="activities">Виды деятельности</option>
+        </select>
+        <a class="stats-link" href="#stats">Аналитика API</a>
+    </nav>
+
+    <div id="errorBanner" class="warning" role="status" hidden>
+        <strong id="errorText"></strong>
+        <span id="errorMeta"></span>
+    </div>
+    <p id="notice" class="message" role="status" hidden></p>
+
+    <section id="catalog" class="card" aria-labelledby="heading">
+        <div class="page-heading">
+            <h2 id="heading">ОКПД2</h2>
+            <button id="addEntry" class="primary" type="button">Добавить запись</button>
+        </div>
+        <div class="toolbar">
+            <form id="searchForm" role="search">
+                <input id="search" type="search" placeholder="Поиск по коду и названию" aria-label="Поиск по справочнику">
+                <button>Найти</button>
+            </form>
+            <button id="filterToggle" type="button" aria-controls="filters" aria-expanded="false">Фильтры</button>
+            <select id="sort" aria-label="Сортировка"></select>
+        </div>
+        <form id="filters" hidden>
+            <div class="fields" id="filterFields"></div>
+            <div class="actions">
+                <button class="primary">Применить</button>
+                <button id="clearFilters" type="button">Сбросить фильтры</button>
+            </div>
+        </form>
+        <p id="listError" class="warning list-warning" role="alert" hidden></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица записей">
+            <table>
+                <thead><tr id="columns"></tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+        <div id="tableStatus" role="status" hidden>
+            <span id="tableMessage"></span>
+            <button id="retryList" type="button" hidden>Повторить запрос</button>
+        </div>
+        <div class="pagination">
+            <span id="pageInfo" aria-live="polite"></span>
+            <div>
+                <label>На странице
+                    <select id="limit"><option>1</option><option>2</option><option selected>5</option><option>10</option><option>20</option><option>50</option><option>100</option></select>
+                </label>
+                <button id="previous" type="button" aria-label="Предыдущая страница">←</button>
+                <button id="next" type="button" aria-label="Следующая страница">→</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="entryPanel" class="card entry-panel" aria-labelledby="entryTitle" hidden>
+        <div class="page-heading"><h2 id="entryTitle"></h2></div>
+        <div class="entry-content">
+            <p id="entryMessage" class="message" role="alert" hidden></p>
+            <dl id="details" hidden></dl>
+            <form id="entryForm" novalidate hidden>
+                <div id="entryFields" class="fields"></div>
+            </form>
+            <div class="actions">
+                <button type="button" id="backToList">К списку</button>
+                <button type="button" id="editDetails">Изменить</button>
+                <button class="primary" type="submit" form="entryForm" id="saveEntry">Сохранить</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="analytics" class="card" aria-labelledby="statsTitle" hidden>
+        <div class="page-heading">
+            <h2 id="statsTitle">Аналитика API</h2>
+            <button id="refreshStats" type="button">Обновить</button>
+        </div>
+        <p id="summary" role="status"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица статистики">
+            <table>
+                <thead><tr><th scope="col">Справочник</th><th scope="col">Запросы</th><th scope="col">Успехи</th><th scope="col">Ошибки</th></tr></thead>
+                <tbody id="statsRows"></tbody>
+            </table>
+        </div>
+    </section>
+    <footer>Митюхин Павел</footer>
+</main>
+
+<dialog id="deleteDialog" aria-labelledby="deleteTitle">
+    <h2 id="deleteTitle">Удалить запись?</h2>
+    <p id="deleteNote"></p>
+    <p id="deleteMessage" class="message" role="alert" hidden></p>
+    <div class="actions">
+        <button type="button" id="cancelDelete" autofocus>Отмена</button>
+        <button class="danger" type="button" id="deleteEntry">Удалить</button>
+    </div>
+</dialog>
+<dialog id="leaveDialog" aria-labelledby="leaveTitle">
+    <h2 id="leaveTitle">Уйти без сохранения?</h2>
+    <p>Изменения в форме будут потеряны.</p>
+    <div class="actions">
+        <button type="button" id="stay" autofocus>Остаться</button>
+        <button class="primary" type="button" id="leave">Уйти</button>
+    </div>
+</dialog>
+</body>
+</html>

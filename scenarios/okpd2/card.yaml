@@ -1,0 +1,27 @@
+spec:
+  fname: ОКПД2. Открытие записи
+steps:
+- open: /#okpd2
+- expectText:
+    css: '#apiText'
+    text: API доступен
+- expectVisible:
+    css: '#rows tr[data-id="p1"]'
+- click:
+    css: '#rows tr[data-id="p1"] button:text-is("Открыть")'
+- expectUrl: /#okpd2/entry/p1
+- expectText:
+    css: '#entryTitle'
+    text: Запись № p1
+- expectText:
+    css: '#details'
+    text: '10.11'
+- expectText:
+    css: '#details'
+    text: Мясо
+- screenshot: card
+- click:
+    css: '#backToList'
+- expectUrl: /#okpd2
+- expectVisible:
+    css: '#rows tr[data-id="p1"]'

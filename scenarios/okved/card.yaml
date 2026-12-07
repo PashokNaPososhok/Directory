@@ -1,0 +1,27 @@
+spec:
+  fname: ОКВЭД. Открытие записи
+steps:
+- open: /#okved
+- expectText:
+    css: '#apiText'
+    text: API доступен
+- expectVisible:
+    css: '#rows tr[data-id="v1"]'
+- click:
+    css: '#rows tr[data-id="v1"] button:text-is("Открыть")'
+- expectUrl: /#okved/entry/v1
+- expectText:
+    css: '#entryTitle'
+    text: Запись № v1
+- expectText:
+    css: '#details'
+    text: '62.01'
+- expectText:
+    css: '#details'
+    text: Разработка программного обеспечения
+- screenshot: card
+- click:
+    css: '#backToList'
+- expectUrl: /#okved
+- expectVisible:
+    css: '#rows tr[data-id="v1"]'

@@ -1,0 +1,15 @@
+{
+  "name": "references-checks",
+  "private": true,
+  "scripts": {
+    "uitr": "node tests/uitr.cjs",
+    "verify:ui": "node tests/verify-ui.cjs"
+  },
+  "devDependencies": {
+    "pg": "8.16.3",
+    "pixelmatch": "5.3.0",
+    "playwright": "1.60.0",
+    "pngjs": "7.0.0",
+    "yaml": "2.8.2"
+  }
+}
